@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>HTML: ссылки, графика, списки, таблицы</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #dceeff;
+            color: #12263f;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .presentation-container { position: relative; width: 100%; height: 100%; overflow: hidden; }
+
+        .slides {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slide-input {
+            width: 56px;
+            background: transparent;
+            border: none;
+            border-bottom: 1px dashed rgba(23, 78, 133, 0.45);
+            color: #17324f;
+            font-size: 0.9rem;
+            font-family: inherit;
+            text-align: center;
+            outline: none;
+            cursor: text;
+            -moz-appearance: textfield;
+        }
+
+        .slide-input:focus {
+            border-bottom: 1px solid #2196f3;
+            background: rgba(33, 150, 243, 0.10);
+            border-radius: 6px 6px 0 0;
+        }
+
+        .slide-input::-webkit-outer-spin-button,
+        .slide-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            overflow: hidden;
+            padding: 3rem 4rem;
+            background: linear-gradient(135deg, #eaf6ff, #cfe8ff, #e3f2fd);
+            scrollbar-width: thin;
+            scrollbar-color: #7cb8e8 #dbeaf8;
+        }
+
+        .slide::-webkit-scrollbar { width: 8px; }
+        .slide::-webkit-scrollbar-track { background: #dbeaf8; }
+        .slide::-webkit-scrollbar-thumb { background: #7cb8e8; border-radius: 10px; }
+
+        .slide-content {
+            max-width: 1200px;
+            max-height: 100%;
+            overflow-y: auto;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 2.5rem;
+            box-shadow: 0 25px 45px rgba(23, 78, 133, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+        }
+
+        .slide-content::-webkit-scrollbar { width: 8px; }
+        .slide-content::-webkit-scrollbar-track { background: #dbeaf8; border-radius: 10px; }
+        .slide-content::-webkit-scrollbar-thumb { background: #7cb8e8; border-radius: 10px; }
+
+        h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #0d47a1, #42a5f5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            color: #0d47a1;
+            border-left: 6px solid #2196f3;
+            padding-left: 20px;
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        h3 { font-size: 1.6rem; color: #173a5e; margin: 1rem 0 0.8rem; }
+
+        .title-slide h1 { font-size: 4.2rem; text-align: center; margin-top: 2rem; }
+        .title-slide .sub { text-align: center; font-size: 1.5rem; color: #43617f; margin-top: 1rem; }
+
+        p, li { font-size: 1.2rem; line-height: 1.5; margin-bottom: 0.75rem; color: #17324f; }
+        ul, .code-block { margin: 1rem 0 1rem 1.5rem; }
+        li { margin-bottom: 0.5rem; }
+
+        .code-block, pre {
+            background: #ffffff;
+            padding: 1rem;
+            border-radius: 16px;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            border-left: 4px solid #2196f3;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+            margin: 1rem 0;
+            color: #12314f;
+            box-shadow: 0 4px 12px rgba(23, 78, 133, 0.08);
+        }
+
+        code {
+            font-family: 'Courier New', monospace;
+            background: rgba(33, 150, 243, 0.15);
+            color: #0b3f6b;
+            padding: 0.2rem 0.4rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .badge {
+            background: #2196f3;
+            color: #fff;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            display: inline-block;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .task-card {
+            background: rgba(33, 150, 243, 0.08);
+            border-radius: 24px;
+            padding: 1.5rem;
+            margin: 1.2rem 0;
+            border: 1px solid rgba(33, 150, 243, 0.35);
+        }
+
+        .task-card h3 { color: #0d47a1; margin-top: 0; }
+
+        .answer-container {
+            margin-top: 1rem;
+            border-top: 1px dashed rgba(33, 150, 243, 0.45);
+            padding-top: 1rem;
+        }
+
+        .answer-content {
+            background: #eef7ff;
+            border: 1px solid rgba(33, 150, 243, 0.25);
+            border-radius: 16px;
+            padding: 1rem;
+            display: none;
+        }
+
+        .answer-content.visible { display: block; }
+
+        .unlock-btn {
+            background: #2196f3;
+            border: none;
+            color: white;
+            font-size: 0.9rem;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            transition: 0.2s;
+        }
+
+        .unlock-btn:hover { background: #1976d2; transform: scale(1.02); }
+
+        .answer-label {
+            font-size: 0.9rem;
+            color: #5b7894;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .grid-demo {
+            display: grid;
+            background: #dcecfb;
+            gap: 12px;
+            padding: 16px;
+            border-radius: 24px;
+            margin: 1rem 0;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .grid-demo > div { background: #2196f3; color: #fff; padding: 1rem; border-radius: 16px; }
+        .two-col { grid-template-columns: 1fr 1fr; }
+        .three-col { grid-template-columns: repeat(3, 1fr); }
+
+        .nav-controls {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            display: flex;
+            gap: 12px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: rgba(33, 150, 243, 0.92);
+            border: none;
+            color: white;
+            font-size: 1.4rem;
+            font-weight: bold;
+            padding: 12px 24px;
+            border-radius: 60px;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            transition: 0.2s;
+            box-shadow: 0 4px 12px rgba(23, 78, 133, 0.25);
+        }
+
+        .nav-btn:hover { background: #1976d2; transform: scale(1.02); }
+
+        .slide-number {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background: rgba(255, 255, 255, 0.85);
+            color: #17324f;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            backdrop-filter: blur(4px);
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(23, 78, 133, 0.15);
+        }
+
+        .global-unlock {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ef5350;
+            border: none;
+            color: white;
+            font-size: 0.9rem;
+            padding: 10px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+            z-index: 100;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(23, 78, 133, 0.25);
+            transition: 0.2s;
+        }
+
+        .global-unlock:hover { background: #e53935; transform: translateX(-50%) scale(1.03); }
+
+        .info-tree {
+            background: #ffffff;
+            border: 1px solid rgba(33, 150, 243, 0.25);
+            border-radius: 20px;
+            padding: 1rem;
+            font-family: monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #0b5394;
+            box-shadow: 0 4px 12px rgba(23, 78, 133, 0.08);
+        }
+
+        .output-block {
+            background: rgba(0, 200, 120, 0.10);
+            border-left: 4px solid #00b368;
+            border-radius: 16px;
+            padding: 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #05603f;
+            margin: 1rem 0;
+            white-space: pre-wrap;
+        }
+
+        .example-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(23, 78, 133, 0.10);
+        }
+
+        .example-table th,
+        .example-table td {
+            border: 1px solid rgba(33, 150, 243, 0.25);
+            padding: 0.8rem;
+            text-align: left;
+            font-size: 1rem;
+        }
+
+        .example-table th {
+            background: #2196f3;
+            color: #fff;
+        }
+
+        .example-table caption {
+            caption-side: top;
+            padding: 0.5rem;
+            font-weight: bold;
+            color: #0d47a1;
+        }
+
+        @media (max-width: 700px) {
+            .slide-input { width: 40px; font-size: 0.8rem; }
+            .slide { padding: 1.5rem; }
+            .slide-content { padding: 1.5rem; }
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.5rem; }
+            p, li { font-size: 1rem; }
+            pre, .code-block { font-size: 0.8rem; }
+            .global-unlock { font-size: 0.7rem; padding: 6px 12px; bottom: 85px; }
+            .two-col, .three-col { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="presentation-container">
+    <div class="slides" id="slidesContainer"></div>
+
+    <div class="nav-controls">
+        <button class="nav-btn" id="prevBtn">◀ Назад</button>
+        <button class="nav-btn" id="nextBtn">Вперед ▶</button>
+    </div>
+    <button class="global-unlock" id="globalUnlockBtn">🔓 Показать все ответы (пароль)</button>
+    <div class="slide-number" id="slideCounter">
+        Слайд <input type="number" id="slideInput" class="slide-input" min="1" value="1" title="Введите номер слайда и нажмите Enter"> / <span id="totalSlidesSpan">1</span>
+    </div>
+</div>
+
+<script>
+    const slidesData = [
+        {
+            type: 'title',
+            title: '🌐 HTML: ссылки, графика, списки, таблицы',
+            subtitle: 'Гиперссылки, изображения, списки и таблицы в HTML.',
+            badges: ['HTML', 'Ссылки', 'Изображения', 'Списки', 'Таблицы']
+        },
+        {
+            type: 'content',
+            title: '🎯 Что вы узнаете',
+            content: `
+                <p>В этой презентации разобраны четыре больших блока:</p>
+                <ul>
+                    <li>★ <strong>гиперссылки</strong>: тег <code>&lt;a&gt;</code>, атрибуты, внешние и внутренние ссылки;</li>
+                    <li>★ <strong>изображения</strong>: форматы GIF, JPG, PNG, тег <code>&lt;img&gt;</code>, <code>&lt;figure&gt;</code> и <code>&lt;figcaption&gt;</code>;</li>
+                    <li>★ <strong>списки</strong>: упорядоченные, неупорядоченные и списки определений;</li>
+                    <li>★ <strong>таблицы</strong>: строки, ячейки, заголовки, объединение ячеек и группировка.</li>
+                </ul>
+                <p>📌 Материал соответствует теме «Ссылки, графика, списки, таблицы».</p>
+            `
+        },
+
+        {
+            type: 'title',
+            title: '🔗 Раздел 1. Гиперссылки',
+            subtitle: 'Внешние и внутренние ссылки, тег &lt;a&gt; и его атрибуты.',
+            badges: ['Ссылки', 'href', 'target', 'Якоря']
+        },
+        {
+            type: 'content',
+            title: '🔗 Гиперссылки',
+            content: `
+                <p><strong>Гиперссылки</strong> являются основой HTML и всемирной паутины. Они представляют собой текст или картинку, нажав на которые пользователь будет перемещён на другой документ или другое место в данном документе.</p>
+                <p>Гиперссылки бывают:</p>
+                <ul>
+                    <li>★ <strong>внешние</strong>;</li>
+                    <li>★ <strong>внутренние (метки)</strong>.</li>
+                </ul>
+                <p>📌 Ссылка — основной способ связи документов в интернете.</p>
+            `
+        },
+        {
+            type: 'content',
+            title: '🔗 Тег &lt;a&gt; и его атрибуты',
+            content: `
+                <p>Для создания ссылок используется тег <code>&lt;a&gt;&lt;/a&gt;</code>.</p>
+                <p><strong>Атрибуты:</strong></p>
+                <ul>
+                    <li>★ <strong>href</strong> — адрес, на который следует перейти. Значение — адрес; <code>#</code> (хэш) — пустое имя или текущий документ;</li>
+                    <li>★ <strong>name</strong> — имя метки (якоря) в документе. Значение — имя метки (<code>id</code>);</li>
+                    <li>★ <strong>target</strong> — открытие документа в текущем или новом окне:
+                        <ul>
+                            <li><code>blank</code> — в новом окне;</li>
+                            <li><code>self</code> — в текущем окне — значение по умолчанию.</li>
+                        </ul>
+                    </li>
+                    <li>★ <strong>download</strong> — скачивание файла (без параметров);</li>
+                    <li>★ <strong>tabindex</strong> — последовательность перехода между ссылками при нажатии на кнопку Tab. Значение — целое положительное число.</li>
+                </ul>
+                <div class="code-block">&lt;a href="https://example.com" target="_blank"&gt;Открыть сайт&lt;/a&gt;</div>
+            `
+        },
+        {
+            type: 'content',
+            title: '🧭 Пути у внешних ссылок',
+            content: `
+                <p><strong>Абсолютные пути:</strong></p>
+                <div class="code-block">&lt;a href="http://mrk-bsuir.by/"&gt;МГВРК&lt;/a&gt;</div>
+
+                <p><strong>Относительные пути:</strong></p>
+                <div class="code-block">&lt;a href="contacts.html"&gt;Контакты&lt;/a&gt;
+&lt;a href="images/im1.jpg"&gt;Картинка&lt;/a&gt;
+&lt;a href="../folder/page.html"&gt;анкор&lt;/a&gt;</div>
+
+                <p><strong>E-mail:</strong></p>
+                <div class="code-block">&lt;a href="mailto:mail@gmail.com"&gt;Напишите нам&lt;/a&gt;</div>
+            `
+        },
+        {
+            type: 'content',
+            title: '📍 Внутренние ссылки (якоря)',
+            content: `
+                <p>Внутренняя ссылка ведёт к определённому месту в том же документе. Для этого используют <code>href="#имя"</code>, а у целевого элемента задают <code>id</code> или <code>name</code>.</p>
+                <div class="code-block">&lt;a href="#chapter2"&gt;Перейти в главе 2&lt;/a&gt;
+
+&lt;a name="chapter2"&gt;Глава 2&lt;/a&gt;
+&lt;h1 id="chapter2"&gt;Глава 2&lt;/h1&gt;</div>
+                <p>📌 Современный способ — использовать атрибут <code>id</code> у целевого элемента.</p>
+            `
+        },
+        {
+            type: 'task',
+            title: '📝 Задание: Комплексная навигация',
+            task: `
+                <p>Создайте HTML-код для страницы, которая содержит:</p>
+                <ul>
+                    <li>★ Шапку с заголовком "Мой сайт" и навигационным меню из трёх ссылок: "Главная" (якорь на раздел с <code>id="home"</code>), "О нас" (якорь на <code>id="about"</code>), "Контакты" (якорь на <code>id="contacts"</code>).</li>
+                    <li>★ Внутри основного содержимого три раздела с соответствующими <code>id</code>, в каждом разделе заголовок и небольшой текст.</li>
+                    <li>★ В разделе "Контакты" добавьте ссылку для отправки email на адрес <code>example@mail.com</code> с темой "Вопрос" (используйте <code>mailto</code> с параметром <code>subject</code>).</li>
+                    <li>★ В подвале добавьте ссылку на внешний сайт <code>https://www.example.com</code>, которая открывается в новом окне, и ссылку для скачивания файла <code>document.pdf</code> (предположим, файл лежит в той же папке).</li>
+                    <li>★ В навигационном меню для ссылки "Главная" добавьте атрибут <code>tabindex="1"</code>, для "О нас" - <code>tabindex="2"</code>, для "Контакты" - <code>tabindex="3"</code>.</li>
+                    <li>★ Убедитесь, что все ссылки корректны и используют правильные атрибуты.</li>
+                </ul>
+                <p>💡 Подсказка: используйте теги <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;footer&gt;</code> для семантической разметки.</p>
+            `,
+            answer: `<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Мой сайт</title>
+</head>
+<body>
+    <header>
+        <h1>Мой сайт</h1>
+        <nav>
+            <ul>
+                <li><a href="#home" tabindex="1">Главная</a></li>
+                <li><a href="#about" tabindex="2">О нас</a></li>
+                <li><a href="#contacts" tabindex="3">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="home">
+            <h2>Главная</h2>
+            <p>Добро пожаловать на наш сайт!</p>
+        </section>
+        <section id="about">
+            <h2>О нас</h2>
+            <p>Мы - команда профессионалов.</p>
+        </section>
+        <section id="contacts">
+            <h2>Контакты</h2>
+            <p>Свяжитесь с нами:
+                <a href="mailto:example@mail.com?subject=Вопрос">Написать письмо</a>
+            </p>
+        </section>
+    </main>
+    <footer>
+        <p>
+            <a href="https://www.example.com" target="_blank">Внешний сайт</a> |
+            <a href="document.pdf" download>Скачать документ</a>
+        </p>
+    </footer>
+</body>
+</html>`
+        },
+
+        {
+            type: 'title',
+            title: '🖼️ Раздел 2. Изображения',
+            subtitle: 'Форматы изображений, тег &lt;img&gt;, figure и figcaption.',
+            badges: ['GIF', 'JPG', 'PNG', 'img']
+        },
+        {
+            type: 'content',
+            title: '🖼️ Форматы изображений',
+            content: `
+                <div class="grid-demo three-col">
+                    <div>GIF</div>
+                    <div>JPG</div>
+                    <div>PNG</div>
+                </div>
+                <p><strong>GIF</strong> — использует 8-битовый цвет. Область применения: логотипы, иллюстрации с чёткими краями, анимированные рисунки, изображения с прозрачными участками, баннеры.</p>
+                <p><strong>JPG</strong> — поддерживает 24-битовый цвет. Область применения: преимущественно фотографии.</p>
+                <p><strong>PNG</strong> — существует в вариантах PNG-8 и PNG-24.</p>
+            `
+        },
+        {
+            type: 'content',
+            title: '🖼️ Тег &lt;img&gt;',
+            content: `
+                <p><code>&lt;img&gt;</code> — это пустой элемент, то есть у него <strong>нет закрывающего тега</strong>.</p>
+                <p><strong>Атрибуты:</strong></p>
+                <ul>
+                    <li>★ <strong>src</strong> — указывает путь к изображению;</li>
+                    <li>★ <strong>alt</strong> — текстовое описание изображения;</li>
+                    <li>★ <strong>align</strong> — обтекание картинки текстом: <code>left</code>, <code>right</code>, <code>bottom</code>, <code>middle</code>, <code>top</code>;</li>
+                    <li>★ <strong>width</strong> — ширина;</li>
+                    <li>★ <strong>height</strong> — высота;</li>
+                    <li>★ <strong>usemap</strong> — идентификатор карты-изображения.</li>
+                </ul>
+                <div class="code-block">&lt;img src="logo.gif" alt="Логотип компании" width="200" height="80"&gt;</div>
+            `
+        },
+        {
+            type: 'content',
+            title: '🆕 HTML5: figure и figcaption',
+            content: `
+                <p>В HTML5 появились элементы <code>&lt;figure&gt;</code> и <code>&lt;figcaption&gt;</code> для семантического оформления иллюстраций с подписями.</p>
+                <div class="code-block">&lt;figure&gt;
+    &lt;img src="logo.gif" alt="Логотип"&gt;
+    &lt;figcaption&gt;
+        Логотип нашей компании
+    &lt;/figcaption&gt;
+&lt;/figure&gt;</div>
+                <p>📌 <strong>figcaption</strong> располагается <strong>в начале</strong> либо <strong>в конце</strong> элемента <code>figure</code>.</p>
+            `
+        },
+        {
+            type: 'task',
+            title: '📝 Задание: Галерея с изображениями',
+            task: `
+                <p>Создайте HTML-код для галереи, которая содержит:</p>
+                <ul>
+                    <li>★ Три изображения (можно использовать заглушки, например, <code>https://via.placeholder.com/150</code>) с альтернативным текстом "Изображение 1", "Изображение 2", "Изображение 3".</li>
+                    <li>★ Каждое изображение должно быть обёрнуто в тег <code>&lt;figure&gt;</code> с подписью <code>&lt;figcaption&gt;</code>, содержащей текст "Рисунок 1", "Рисунок 2", "Рисунок 3" соответственно.</li>
+                    <li>★ Первое изображение должно быть ссылкой на страницу <code>https://www.example.com</code> (при клике на изображение происходит переход). Для этого оберните <code>&lt;img&gt;</code> в тег <code>&lt;a&gt;</code>.</li>
+                    <li>★ Второе изображение должно иметь атрибут <code>usemap</code> с картой изображения, которая содержит две области: круг (<code>circle</code>) в центре радиусом 30 и прямоугольник (<code>rect</code>) в левом верхнем углу размером 50x50. Атрибут <code>alt</code> для областей: "Круг", "Прямоугольник". Ссылки для областей: <code>https://www.example.com/circle</code> и <code>https://www.example.com/rect</code> соответственно.</li>
+                    <li>★ Третье изображение должно иметь ширину 200 и высоту 100, и быть выровненным по правому краю (используйте <code>align="right"</code>).</li>
+                    <li>★ Убедитесь, что структура семантически корректна.</li>
+                </ul>
+                <p>💡 Подсказка: для карты изображения используйте теги <code>&lt;map&gt;</code> и <code>&lt;area&gt;</code>.</p>
+            `,
+            answer: `<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Галерея</title>
+</head>
+<body>
+    <figure>
+        <a href="https://www.example.com">
+            <img src="https://via.placeholder.com/150" alt="Изображение 1">
+        </a>
+        <figcaption>Рисунок 1</figcaption>
+    </figure>
+
+    <figure>
+        <img src="https://via.placeholder.com/150" alt="Изображение 2" usemap="#imagemap">
+        <figcaption>Рисунок 2</figcaption>
+        <map name="imagemap">
+            <area shape="circle" coords="75,75,30" href="https://www.example.com/circle" alt="Круг">
+            <area shape="rect" coords="0,0,50,50" href="https://www.example.com/rect" alt="Прямоугольник">
+        </map>
+    </figure>
+
+    <figure>
+        <img src="https://via.placeholder.com/150" alt="Изображение 3" width="200" height="100" align="right">
+        <figcaption>Рисунок 3</figcaption>
+    </figure>
+</body>
+</html>`
+        },
+
+        {
+            type: 'title',
+            title: '📋 Раздел 3. Списки',
+            subtitle: 'Упорядоченные, неупорядоченные и списки определений.',
+            badges: ['ol', 'ul', 'dl', 'Списки']
+        },
+        {
+            type: 'content',
+            title: '📋 Виды списков',
+            content: `
+                <p>В HTML используются три основных вида списков:</p>
+                <ul>
+                    <li>★ <strong>упорядоченный (нумерованный) список</strong> — <code>&lt;ol&gt;</code>;</li>
+                    <li>★ <strong>неупорядоченный (маркированный) список</strong> — <code>&lt;ul&gt;</code>;</li>
+                    <li>★ <strong>список определений</strong> — <code>&lt;dl&gt;</code>.</li>
+                </ul>
+            `
+        },
+        {
+            type: 'content',
+            title: '🔢 Упорядоченный список &lt;ol&gt;',
+            content: `
+                <p>Используется тег <code>&lt;ol&gt;&lt;/ol&gt;</code>. Элемент списка заключается в <code>&lt;li&gt;...&lt;/li&gt;</code>.</p>
+                <p><strong>Атрибуты:</strong></p>
+                <ul>
+                    <li>★ <strong>type</strong> — <code>1</code>, <code>A</code>, <code>a</code>, <code>I</code>, <code>i</code>;</li>
+                    <li>★ <strong>start</strong> — число, с которого начинается нумерация;</li>
+                    <li>★ <strong>reversed</strong> — обратный порядок.</li>
+                </ul>
+                <div class="code-block">&lt;ol&gt;
+    &lt;li&gt;Январь&lt;/li&gt;
+    &lt;li&gt;Февраль&lt;/li&gt;
+    &lt;li&gt;Март&lt;/li&gt;
+    &lt;li&gt;Апрель&lt;/li&gt;
+    &lt;li&gt;Май&lt;/li&gt;
+    &lt;li&gt;Июнь&lt;/li&gt;
+    &lt;li&gt;Июль&lt;/li&gt;
+    &lt;li&gt;Август&lt;/li&gt;
+    &lt;li&gt;Сентябрь&lt;/li&gt;
+    &lt;li&gt;Октябрь&lt;/li&gt;
+    &lt;li&gt;Ноябрь&lt;/li&gt;
+    &lt;li&gt;Декабрь&lt;/li&gt;
+&lt;/ol&gt;</div>
+            `
+        },
+        {
+            type: 'content',
+            title: '• Неупорядоченный список &lt;ul&gt;',
+            content: `
+                <p>Используется тег <code>&lt;ul&gt;&lt;/ul&gt;</code>. Элемент списка заключается в <code>&lt;li&gt;...&lt;/li&gt;</code>.</p>
+                <p><strong>Атрибут type:</strong></p>
+                <ul>
+                    <li>★ <code>disc</code> — маркер-диск;</li>
+                    <li>★ <code>circle</code> — окружность;</li>
+                    <li>★ <code>square</code> — квадрат.</li>
+                </ul>
+                <div class="code-block">&lt;ul type="disc"&gt;
+    &lt;li&gt;Ваня&lt;/li&gt;
+    &lt;li&gt;Федя&lt;/li&gt;
+    &lt;li&gt;Петя&lt;/li&gt;
+&lt;/ul&gt;</div>
+            `
+        },
+        {
+            type: 'content',
+            title: '📖 Список определений &lt;dl&gt;',
+            content: `
+                <p>Список определений — <code>&lt;dl&gt;</code>. Состоит из:</p>
+                <ul>
+                    <li>★ <code>&lt;dt&gt;</code> — определяет термин;</li>
+                    <li>★ <code>&lt;dd&gt;</code> — задаёт определение к нему.</li>
+                </ul>
+                <div class="code-block">&lt;dl&gt;
+    &lt;dt&gt;Первый термин&lt;/dt&gt;
+    &lt;dd&gt;Описание термина&lt;/dd&gt;
+    &lt;dd&gt;Описание термина&lt;/dd&gt;
+
+    &lt;dt&gt;Второй термин&lt;/dt&gt;
+    &lt;dt&gt;Третий термин&lt;/dt&gt;
+    &lt;dd&gt;Описание термина&lt;/dd&gt;
+&lt;/dl&gt;</div>
+                <p><strong>Отображение:</strong></p>
+                <dl>
+                    <dt><strong>Первый термин</strong></dt>
+                    <dd>Описание термина</dd>
+                    <dd>Описание термина</dd>
+                    <dt><strong>Второй термин</strong></dt>
+                    <dt><strong>Третий термин</strong></dt>
+                    <dd>Описание термина</dd>
+                </dl>
+            `
+        },
+        {
+            type: 'task',
+            title: '📝 Задание: Многоуровневый список',
+            task: `
+                <p>Создайте HTML-код для списка, который описывает структуру курса:</p>
+                <ul>
+                    <li>★ Используйте упорядоченный список <code>&lt;ol&gt;</code> для основных модулей курса (например, "Модуль 1: Введение", "Модуль 2: HTML", "Модуль 3: CSS").</li>
+                    <li>★ Внутри каждого модуля добавьте неупорядоченный список <code>&lt;ul&gt;</code> с темами (например, для Модуля 2: "Теги", "Атрибуты", "Семантика").</li>
+                    <li>★ Для модуля 3 (CSS) используйте атрибут <code>type="A"</code> для нумерации заглавными буквами.</li>
+                    <li>★ Добавьте список определений <code>&lt;dl&gt;</code> после основного списка, который определяет три термина: "HTML", "CSS", "JavaScript" с соответствующими определениями.</li>
+                    <li>★ Внутри неупорядоченного списка для модуля 2 одна из тем должна быть ссылкой на якорь в этом же документе (например, "Семантика" ведёт на <code>id="semantics"</code>). Создайте соответствующий заголовок с <code>id="semantics"</code> после списков.</li>
+                    <li>★ Убедитесь, что вложенность списков корректна.</li>
+                </ul>
+            `,
+            answer: `<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Структура курса</title>
+</head>
+<body>
+    <ol>
+        <li>Модуль 1: Введение
+            <ul>
+                <li>Основы веба</li>
+                <li>Клиент-сервер</li>
+            </ul>
+        </li>
+        <li>Модуль 2: HTML
+            <ul>
+                <li>Теги</li>
+                <li>Атрибуты</li>
+                <li><a href="#semantics">Семантика</a></li>
+            </ul>
+        </li>
+        <li type="A">Модуль 3: CSS
+            <ul>
+                <li>Селекторы</li>
+                <li>Свойства</li>
+                <li>Каскад</li>
+            </ul>
+        </li>
+    </ol>
+
+    <dl>
+        <dt>HTML</dt>
+        <dd>Язык разметки гипертекста.</dd>
+        <dt>CSS</dt>
+        <dd>Каскадные таблицы стилей.</dd>
+        <dt>JavaScript</dt>
+        <dd>Язык программирования для веба.</dd>
+    </dl>
+
+    <h2 id="semantics">Семантика HTML</h2>
+    <p>Семантические теги описывают смысл содержимого.</p>
+</body>
+</html>`
+        },
+
+        {
+            type: 'title',
+            title: '📊 Раздел 4. Таблицы',
+            subtitle: 'Строки, ячейки, заголовки, объединение и группировка.',
+            badges: ['table', 'tr', 'td', 'th']
+        },
+        {
+            type: 'content',
+            title: '📊 Базовые теги таблицы',
+            content: `
+                <p>Основные теги таблицы:</p>
+                <ul>
+                    <li>★ <code>&lt;table&gt;</code> — тег таблицы;</li>
+                    <li>★ <code>&lt;tr&gt;</code> — тег строки;</li>
+                    <li>★ <code>&lt;td&gt;данные&lt;/td&gt;</code> — тег ячейки (столбца);</li>
+                    <li>★ <code>&lt;th&gt;&lt;/th&gt;</code> — шапка таблицы.</li>
+                </ul>
+                <div class="code-block">&lt;table&gt;
+    &lt;tr&gt;
+        &lt;th&gt;Заголовок&lt;/th&gt;
+        &lt;td&gt;Данные&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;</div>
+            `
+        },
+        {
+            type: 'content',
+            title: '📊 Пример таблицы 3×2',
+            content: `
+                <p>Таблица 3 строки × 2 столбца:</p>
+                <div class="code-block">&lt;table&gt;
+    &lt;tr&gt;
+        &lt;th&gt;(1.1)&lt;/th&gt;
+        &lt;td&gt;(1.2)&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;(2.1)&lt;/td&gt;
+        &lt;td&gt;(2.2)&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;(3.1)&lt;/td&gt;
+        &lt;td&gt;(3.2)&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;</div>
+
+                <table class="example-table">
+                    <tr>
+                        <th>(1.1)</th>
+                        <td>(1.2)</td>
+                    </tr>
+                    <tr>
+                        <td>(2.1)</td>
+                        <td>(2.2)</td>
+                    </tr>
+                    <tr>
+                        <td>(3.1)</td>
+                        <td>(3.2)</td>
+                    </tr>
+                </table>
+            `
+        },
+        {
+            type: 'content',
+            title: '🔗 Объединение ячеек',
+            content: `
+                <p>Атрибуты тега <code>&lt;td&gt;</code>:</p>
+                <ul>
+                    <li>★ <strong>colspan</strong> — объединить по горизонтали;</li>
+                    <li>★ <strong>rowspan</strong> — объединить по вертикали.</li>
+                </ul>
+                <div class="code-block">&lt;td colspan="2"&gt;Объединено по горизонтали&lt;/td&gt;
+&lt;td rowspan="2"&gt;Объединено по вертикали&lt;/td&gt;</div>
+                <p>📌 Значение атрибута указывает, сколько ячеек нужно объединить.</p>
+            `
+        },
+        {
+            type: 'content',
+            title: '📌 Заголовок и группировка таблицы',
+            content: `
+                <p>Тег <code>&lt;caption&gt;</code> позволяет определить заголовок таблицы. Он должен определяться <strong>первым</strong> в содержимом элемента <code>&lt;table&gt;</code>.</p>
+                <p><strong>Атрибут align:</strong> <code>top</code>, <code>bottom</code>, <code>left</code>, <code>right</code>.</p>
+                <p>Для группировки используются:</p>
+                <ul>
+                    <li>★ <code>&lt;thead&gt;</code> — заголовочные элементы таблицы;</li>
+                    <li>★ <code>&lt;tbody&gt;</code> — элементы тела таблицы;</li>
+                    <li>★ <code>&lt;tfoot&gt;</code> — элементы снизу таблицы.</li>
+                </ul>
+                <p>📌 Обратите внимание: тег <code>tfoot</code> должен указываться перед тегом <code>tbody</code>.</p>
+                <div class="code-block">&lt;table&gt;
+    &lt;caption align="top"&gt;Заголовок таблицы&lt;/caption&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;&lt;th&gt;Шапка&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tfoot&gt;
+        &lt;tr&gt;&lt;td&gt;Итог&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tfoot&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;&lt;td&gt;Данные&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</div>
+            `
+        },
+        {
+            type: 'task',
+            title: '📝 Задание: Сложная таблица с объединением ячеек',
+            task: `
+                <p>Создайте HTML-код для таблицы расписания занятий на неделю. Таблица должна содержать:</p>
+                <ul>
+                    <li>★ Заголовок таблицы <code>&lt;caption&gt;</code> с текстом "Расписание занятий".</li>
+                    <li>★ Шапку таблицы <code>&lt;thead&gt;</code>, содержащую две строки:
+                        <ul>
+                            <li>Первая строка: ячейка с <code>rowspan="2"</code> и текстом "Время", затем ячейка с <code>colspan="5"</code> и текстом "Дни недели".</li>
+                            <li>Вторая строка: пять ячеек с днями: "Пн", "Вт", "Ср", "Чт", "Пт".</li>
+                        </ul>
+                    </li>
+                    <li>★ Тело таблицы <code>&lt;tbody&gt;</code> с тремя строками:
+                        <ul>
+                            <li>Первая строка: время "9:00-10:30", затем ячейка с <code>colspan="2"</code> и текстом "Математика" (занимает Пн и Вт), затем "Физика" (Ср), "Химия" (Чт), "История" (Пт).</li>
+                            <li>Вторая строка: время "10:45-12:15", затем "Информатика" (Пн), "Английский язык" с <code>rowspan="2"</code> (Вт и Ср), "Биология" (Чт), "География" (Пт).</li>
+                            <li>Третья строка: время "12:30-14:00", затем "История" (Пн), "Обществознание" (Ср), "Музыка" (Чт), "Физкультура" (Пт).</li>
+                        </ul>
+                    </li>
+                    <li>★ Добавьте <code>&lt;tfoot&gt;</code> с одной строкой, где ячейка с <code>colspan="6"</code> содержит текст "Примечание: расписание может меняться".</li>
+                    <li>★ Убедитесь, что все объединения корректны и таблица отображается правильно.</li>
+                </ul>
+                <p>💡 Подсказка: внимательно следите за количеством ячеек в каждой строке с учётом <code>rowspan</code> и <code>colspan</code>.</p>
+            `,
+            answer: `<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Расписание</title>
+</head>
+<body>
+    <table border="1">
+        <caption>Расписание занятий</caption>
+        <thead>
+            <tr>
+                <th rowspan="2">Время</th>
+                <th colspan="5">Дни недели</th>
+            </tr>
+            <tr>
+                <th>Пн</th>
+                <th>Вт</th>
+                <th>Ср</th>
+                <th>Чт</th>
+                <th>Пт</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th>9:00-10:30</th>
+                <td colspan="2">Математика</td>
+                <td>Физика</td>
+                <td>Химия</td>
+                <td>История</td>
+            </tr>
+            <tr>
+                <th>10:45-12:15</th>
+                <td>Информатика</td>
+                <td rowspan="2">Английский язык</td>
+                <td>Литература</td>
+                <td>Биология</td>
+                <td>География</td>
+            </tr>
+            <tr>
+                <th>12:30-14:00</th>
+                <td>История</td>
+                <td>Обществознание</td>
+                <td>Музыка</td>
+                <td>Физкультура</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="6">Примечание: расписание может меняться</td>
+            </tr>
+        </tfoot>
+    </table>
+</body>
+</html>`
+        },
+
+        {
+            type: 'task',
+            title: '📝 Задание 1: Виды ссылок',
+            task: 'Определите тип ссылки: 1) &lt;a href="https://example.com"&gt;Сайт&lt;/a&gt;; 2) &lt;a href="#chapter2"&gt;Глава 2&lt;/a&gt;; 3) &lt;a href="mailto:mail@gmail.com"&gt;Написать&lt;/a&gt;.',
+            answer: `1 — внешняя ссылка (абсолютный адрес).\n2 — внутренняя ссылка (якорь на элемент в текущем документе).\n3 — ссылка e-mail (mailto).`
+        },
+        {
+            type: 'task',
+            title: '📝 Задание 2: Выбор списка',
+            task: 'Какой тег выбрать: 1) для перечня месяцев по порядку; 2) для маркированного перечня пунктов; 3) для термина и его определения?',
+            answer: `1 — &lt;ol&gt; (упорядоченный список).\n2 — &lt;ul&gt; (неупорядоченный список).\n3 — &lt;dl&gt; (список определений, с &lt;dt&gt; и &lt;dd&gt;).`
+        },
+        {
+            type: 'task',
+            title: '📝 Задание 3: Таблица',
+            task: 'Какие атрибуты используются для объединения ячеек по горизонтали и по вертикали?',
+            answer: `По горизонтали — colspan.\nПо вертикали — rowspan.\nНапример: &lt;td colspan="2"&gt;...&lt;/td&gt; и &lt;td rowspan="2"&gt;...&lt;/td&gt;.`
+        },
+
+        {
+            type: 'content',
+            title: '📌 Итоги',
+            content: `
+                <p>Мы разобрали:</p>
+                <ul>
+                    <li>★ <strong>гиперссылки</strong>: тег <code>&lt;a&gt;</code>, атрибуты <code>href</code>, <code>target</code>, <code>name</code>, <code>download</code>, <code>tabindex</code>, внешние и внутренние ссылки;</li>
+                    <li>★ <strong>изображения</strong>: форматы GIF, JPG, PNG, тег <code>&lt;img&gt;</code>, HTML5-элементы <code>&lt;figure&gt;</code> и <code>&lt;figcaption&gt;</code>;</li>
+                    <li>★ <strong>списки</strong>: <code>&lt;ol&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;dl&gt;</code>;</li>
+                    <li>★ <strong>таблицы</strong>: <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;td&gt;</code>, <code>&lt;th&gt;</code>, <code>colspan</code>, <code>rowspan</code>, <code>&lt;caption&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code>.</li>
+                </ul>
+            `
+        },
+        {
+            type: 'title',
+            title: '🎓 Спасибо за внимание!',
+            subtitle: 'Теперь вы знакомы с основными возможностями HTML для ссылок, графики, списков и таблиц.',
+            badges: ['HTML', 'Ссылки', 'Графика', 'Списки', 'Таблицы']
+        }
+    ];
+
+    const slidesContainer = document.getElementById('slidesContainer');
+
+    function renderSlides() {
+        slidesData.forEach((slide, index) => {
+            const slideDiv = document.createElement('div');
+            slideDiv.className = 'slide';
+            if (slide.type === 'title') {
+                slideDiv.classList.add('title-slide');
+                slideDiv.innerHTML = `
+                    <div class="slide-content">
+                        <h1>${slide.title}</h1>
+                        <div class="sub">${slide.subtitle || ''}</div>
+                        <div style="margin-top: 3rem; text-align: center;">
+                            ${(slide.badges || []).map(b => `<span class="badge">${b}</span>`).join('')}
+                        </div>
+                        <p style="margin-top: 3rem; text-align: center;">← → или кнопки для навигации</p>
+                    </div>
+                `;
+            } else if (slide.type === 'content') {
+                slideDiv.innerHTML = `
+                    <div class="slide-content">
+                        <h2>${slide.title}</h2>
+                        ${slide.content || ''}
+                    </div>
+                `;
+            } else if (slide.type === 'task') {
+                const answerId = `answer${index}`;
+                slideDiv.innerHTML = `
+                    <div class="slide-content">
+                        <h2>${slide.title}</h2>
+                        <div class="task-card">
+                            <h3>${slide.title}</h3>
+                            <div>${slide.task}</div>
+                            <div class="answer-container">
+                                <div class="answer-label">
+                                    <span>🔐 Ответ (решение):</span>
+                                    <button class="unlock-btn" data-answer-id="${answerId}">Показать ответ</button>
+                                </div>
+                                <div id="${answerId}" class="answer-content">
+                                    <pre>${slide.answer || 'Ответ не указан.'}</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            slidesContainer.appendChild(slideDiv);
+        });
+    }
+
+    function normalizeCodeBlocks(root) {
+        root.querySelectorAll('.code-block, pre, .info-tree').forEach(el => {
+            const lines = el.textContent.split('\n');
+            while (lines.length && lines[0].trim() === '') lines.shift();
+            while (lines.length && lines[lines.length - 1].trim() === '') lines.pop();
+            if (lines.length) {
+                lines[0] = lines[0].replace(/^\s+/, '');
+            }
+            el.textContent = lines.join('\n');
+        });
+    }
+
+    const totalSlides = slidesData.length;
+    const STORAGE_KEY = 'htmlLinksImagesListsTablesSlideIndex';
+    let currentIndex = 0;
+
+    const slideInput = document.getElementById('slideInput');
+    const totalSlidesSpan = document.getElementById('totalSlidesSpan');
+
+    function saveSlideIndex() {
+        try {
+            localStorage.setItem(STORAGE_KEY, String(currentIndex));
+        } catch (e) { }
+    }
+
+    function updateSlide() {
+        slidesContainer.style.transform = `translateX(${-currentIndex * 100}%)`;
+        slideInput.value = currentIndex + 1;
+        saveSlideIndex();
+    }
+
+    function nextSlide() {
+        if (currentIndex < totalSlides - 1) {
+            currentIndex++;
+            updateSlide();
+        }
+    }
+
+    function prevSlide() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            updateSlide();
+        }
+    }
+
+    document.getElementById('nextBtn').addEventListener('click', nextSlide);
+    document.getElementById('prevBtn').addEventListener('click', prevSlide);
+
+    window.addEventListener('keydown', (e) => {
+        if (document.activeElement === slideInput) return;
+        if (e.key === 'ArrowRight') nextSlide();
+        if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    function goToSlide(n) {
+        n = parseInt(n, 10);
+        if (isNaN(n)) {
+            slideInput.value = currentIndex + 1;
+            return;
+        }
+        n = Math.min(Math.max(n, 1), totalSlides);
+        currentIndex = n - 1;
+        updateSlide();
+    }
+
+    slideInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            goToSlide(slideInput.value);
+            slideInput.blur();
+        } else if (e.key === 'Escape') {
+            slideInput.value = currentIndex + 1;
+            slideInput.blur();
+        }
+    });
+
+    slideInput.addEventListener('blur', () => {
+        goToSlide(slideInput.value);
+    });
+
+    slideInput.addEventListener('focus', () => {
+        slideInput.select();
+    });
+
+    function showAnswerWithPassword(answerElementId) {
+        const password = prompt("Введите пароль для просмотра ответа:");
+        if (password === "123") {
+            const answerDiv = document.getElementById(answerElementId);
+            if (answerDiv) {
+                answerDiv.classList.add("visible");
+                const btn = document.querySelector(`.unlock-btn[data-answer-id="${answerElementId}"]`);
+                if (btn) {
+                    btn.textContent = "✓ Ответ открыт";
+                    btn.disabled = true;
+                    btn.style.opacity = "0.6";
+                    btn.style.cursor = "default";
+                }
+            }
+        } else {
+            alert("Неверный пароль! Ответ не показан.");
+        }
+    }
+
+    const globalUnlockBtn = document.getElementById('globalUnlockBtn');
+    globalUnlockBtn.addEventListener('click', () => {
+        const password = prompt("Введите мастер-пароль для показа ВСЕХ ответов:");
+        if (password === "123") {
+            const allAnswerDivs = document.querySelectorAll('.answer-content');
+            let openedCount = 0;
+            allAnswerDivs.forEach(div => {
+                if (!div.classList.contains('visible')) {
+                    div.classList.add('visible');
+                    openedCount++;
+                }
+            });
+            const allBtns = document.querySelectorAll('.unlock-btn');
+            allBtns.forEach(btn => {
+                btn.textContent = "✓ Ответ открыт";
+                btn.disabled = true;
+                btn.style.opacity = "0.6";
+                btn.style.cursor = "default";
+            });
+            alert(`Открыто ${openedCount} ответов!`);
+        } else {
+            alert("Неверный пароль! Ответы не показаны.");
+        }
+    });
+
+    renderSlides();
+    normalizeCodeBlocks(slidesContainer);
+
+    totalSlidesSpan.textContent = totalSlides;
+
+    let savedIndex = NaN;
+    try {
+        savedIndex = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+    } catch (e) { }
+
+    if (Number.isInteger(savedIndex) && savedIndex >= 0 && savedIndex < totalSlides) {
+        currentIndex = savedIndex;
+    }
+
+    updateSlide();
+
+    document.addEventListener('click', (e) => {
+        if (e.target.classList.contains('unlock-btn')) {
+            const answerId = e.target.getAttribute('data-answer-id');
+            if (answerId) {
+                const answerDiv = document.getElementById(answerId);
+                if (answerDiv && answerDiv.classList.contains('visible')) {
+                    alert("Ответ уже открыт!");
+                    return;
+                }
+                showAnswerWithPassword(answerId);
+            }
+        }
+    });
+</script>
+</body>
+</html>
